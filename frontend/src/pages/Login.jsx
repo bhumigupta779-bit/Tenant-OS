@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Logo from '../components/Logo.jsx';
 import Input from '../components/Input.jsx';
 import Button from '../components/Button.jsx';
+import { useTenant } from '../hooks/useTenant.js';
 import '../styles/login.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -72,6 +73,7 @@ function EyeIcon({ visible }) {
 }
 
 function Login() {
+  const { tenant } = useTenant();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -242,7 +244,9 @@ function Login() {
         </form>
 
         <p className="login-footer-note">
-          Multi-tenant B2B workspace access powered by TenantOS
+          {tenant?.name
+            ? `${tenant.name} workspace • Powered by TenantOS`
+            : 'Multi-tenant B2B workspace access powered by TenantOS'}
         </p>
       </section>
     </main>

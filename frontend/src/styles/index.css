@@ -53,7 +53,17 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(37, 99, 235, 0.15);
+  border: 1px solid var(--color-primary-ring);
+}
+
+.brand-logo-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: contain;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  padding: 2px;
 }
 
 .brand-logo-text {
@@ -188,4 +198,150 @@ body {
 
 .btn--full {
   width: 100%;
+}
+
+/* Tenant loading and error status screens */
+.tenant-status-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: var(--color-bg);
+}
+
+.tenant-status-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.tenant-status-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tenant-spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  animation: tenant-spin 0.8s linear infinite;
+}
+
+@keyframes tenant-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tenant-error-badge {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-danger);
+  background-color: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 999px;
+}
+
+.tenant-error-badge--warning {
+  color: #b45309;
+  background-color: #fef3c7;
+  border-color: rgba(180, 83, 9, 0.25);
+}
+
+.tenant-error-badge--neutral {
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-border-strong);
+}
+
+.tenant-status-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.tenant-status-message {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.tenant-status-hint {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+.tenant-status-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Development-only tenant switcher bar */
+.dev-switcher {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: calc(100vw - 32px);
+  padding: 8px 10px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24);
+  font-size: 0.75rem;
+}
+
+.dev-switcher-label {
+  font-weight: 700;
+  color: #93c5fd;
+  padding: 0 4px;
+}
+
+.dev-switcher-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.dev-switcher-btn {
+  padding: 4px 9px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background-color: #1e293b;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dev-switcher-btn:hover {
+  background-color: #334155;
+}
+
+.dev-switcher-btn--active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
 }
