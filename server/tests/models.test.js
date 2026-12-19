@@ -4,6 +4,7 @@ const test = require('node:test');
 
 const PermissionSchema = require('../models/Permission');
 const RoleSchema = require('../models/Role');
+const ApiUsageSchema = require('../models/ApiUsage');
 const Tenant = require('../models/tenant/Tenant');
 const UserSchema = require('../models/User');
 const { getTenantModel } = require('../config/tenantConnection');
@@ -13,6 +14,7 @@ const tenantConnection = mongoose.createConnection();
 const Permission = tenantConnection.model('Permission', PermissionSchema);
 const Role = tenantConnection.model('Role', RoleSchema);
 const User = tenantConnection.model('User', UserSchema);
+const ApiUsage = tenantConnection.model('ApiUsage', ApiUsageSchema);
 
 function hasUniqueIndex(schema, fields) {
   return schema.indexes().some(([indexFields, options]) => {
@@ -65,9 +67,11 @@ test('Tenant model registration is cached and rejects master connections', () =>
   });
   const firstUserModel = getTenantModel(connection, 'User');
   const secondUserModel = getTenantModel(connection, 'User');
+  const usageModel = getTenantModel(connection, 'ApiUsage');
 
   assert.strictEqual(firstUserModel, secondUserModel);
   assert.strictEqual(firstUserModel.db, connection);
+  assert.strictEqual(usageModel, connection.models.ApiUsage);
   assert.throws(
     () => getTenantModel(mongoose.connection, 'User'),
     /tenant database connection is required/i
@@ -207,4 +211,53 @@ test('Permission rejects invalid keys and missing descriptions', async () => {
 
 test('Seed refuses a short password before requiring a database connection', async () => {
   await assert.rejects(seedTenantData('too-short'), /SEED_PASSWORD/);
+});
+
+test('Seed data validates CSVs before requiring a master database connection', async () => {
+  await assert.rejects(
+    seedTenantData('valid-long-seed-password'),
+    /Connect to the master database/
+  );
+});
+
+test('ApiUsage validates rows and declares the tenant/day/endpoint unique index', async () => {
+  const usage = new ApiUsage({
+    tenantId: new mongoose.Types.ObjectId(),
+    date: new Date('2026-12-19T00:00:00.000Z'),
+    endpoint: ' /api/health ',
+    requests: 42,
+  });
+
+  await usage.validate();
+
+  assert.equal(usage.endpoint, '/api/health');
+  assert.equal(ApiUsage.schema.options.timestamps, true);
+  assert.equal(
+    hasUniqueIndex(ApiUsage.schema, {
+      tenantId: 1,
+      date: 1,
+      endpoint: 1,
+    }),
+    true
+  );
+  const usageUniqueIndex = ApiUsage.schema.indexes().find(
+    ([fields, options]) =>
+      options.unique &&
+      fields.tenantId === 1 &&
+      fields.date === 1 &&
+      fields.endpoint === 1
+  );
+  assert.equal(usageUniqueIndex[1].name, 'uniq_usage_per_tenant_day_endpoint');
+
+  const invalidUsage = new ApiUsage({
+    tenantId: new mongoose.Types.ObjectId(),
+    date: 'not-a-date',
+    endpoint: '/api/health',
+    requests: 1.5,
+  });
+  await assert.rejects(invalidUsage.validate(), (error) => {
+    assert.ok(error.errors.date);
+    assert.ok(error.errors.requests);
+    return true;
+  });
 });

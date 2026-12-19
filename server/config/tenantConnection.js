@@ -5,6 +5,7 @@ const TENANT_SCHEMAS = Object.freeze({
   User: require('../models/User'),
   Role: require('../models/Role'),
   Permission: require('../models/Permission'),
+  ApiUsage: require('../models/ApiUsage'),
 });
 
 /**
@@ -34,7 +35,7 @@ function getTenantConnection(tenant) {
 /**
  * Get or register a supported model on a tenant database connection.
  * @param {import('mongoose').Connection} connection Valid tenant database connection.
- * @param {'User' | 'Role' | 'Permission'} modelName Tenant model to register.
+ * @param {'User' | 'Role' | 'Permission' | 'ApiUsage'} modelName Tenant model to register.
  * @returns {import('mongoose').Model}
  */
 function getTenantModel(connection, modelName) {

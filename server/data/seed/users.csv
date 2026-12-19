@@ -1,0 +1,17 @@
+tenant,name,email,role,status
+abc,ABC Technologies Admin,admin@tenantos.example,admin,active
+abc,Bhumi Sharma,bhumi.sharma@abc.example,manager,active
+abc,Rahul Verma,rahul.verma@abc.example,manager,active
+abc,Ananya Iyer,ananya.iyer@abc.example,viewer,active
+abc,Karan Mehta,karan.mehta@abc.example,viewer,active
+abc,Sneha Kulkarni,sneha.kulkarni@abc.example,auditor,active
+abc,Vikram Nair,vikram.nair@abc.example,viewer,inactive
+xyz,XYZ Solutions Admin,admin@tenantos.example,admin,active
+xyz,Priya Singh,priya.singh@xyz.example,manager,active
+xyz,Aman Gupta,aman.gupta@xyz.example,billing-manager,active
+xyz,Deepika Rathore,deepika.rathore@xyz.example,viewer,active
+xyz,Tarun Ahuja,tarun.ahuja@xyz.example,viewer,active
+xyz,Shruti Bhargava,shruti.bhargava@xyz.example,manager,active
+xyz,Mohit Sinha,mohit.sinha@xyz.example,viewer,inactive
+globex,Globex Retail Admin,admin@tenantos.example,admin,active
+globex,Neha Kapoor,neha.kapoor@globex.example,viewer,active

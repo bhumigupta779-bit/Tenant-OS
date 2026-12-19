@@ -1,0 +1,4 @@
+name,subdomain,dbName,primaryColor,logoUrl,status
+ABC Technologies,abc,tenant_abc,#2563eb,,active
+XYZ Solutions,xyz,tenant_xyz,#7c3aed,,active
+Globex Retail,globex,tenant_globex,#059669,,inactive

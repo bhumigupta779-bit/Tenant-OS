@@ -7,9 +7,10 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test",
+    "test": "node --test tests/models.test.js",
     "test:isolation": "node --test tests/isolation.test.js",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "seed:reset": "node scripts/seed.js --reset"
   },
   "keywords": [
     "tenantos",
@@ -20,6 +21,7 @@
   ],
   "license": "ISC",
   "dependencies": {
+    "csv-parse": "^7.0.3",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongodb": "^7.10.1",

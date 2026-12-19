@@ -1,0 +1,9 @@
+key,description
+users:read,View users in this tenant.
+users:write,Create and update users in this tenant.
+users:invite,Invite new users to this tenant.
+roles:manage,Create custom roles and assign permissions.
+billing:read,View billing and invoices.
+billing:edit,Edit billing settings and payment details.
+usage:read,View API usage metrics.
+branding:edit,Edit logo and brand colours.

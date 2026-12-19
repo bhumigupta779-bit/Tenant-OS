@@ -1,0 +1,11 @@
+tenant,name,permissions
+abc,admin,users:read;users:write;users:invite;roles:manage;billing:read;billing:edit;usage:read;branding:edit
+abc,manager,users:read;users:write;users:invite;billing:read;usage:read
+abc,viewer,users:read;usage:read
+abc,auditor,users:read;billing:read;usage:read
+xyz,admin,users:read;users:write;users:invite;roles:manage;billing:read;billing:edit;usage:read;branding:edit
+xyz,manager,users:read;users:write;users:invite;billing:read;usage:read
+xyz,viewer,users:read;usage:read
+xyz,billing-manager,billing:read;billing:edit;usage:read
+globex,admin,users:read;users:write;users:invite;roles:manage;billing:read;billing:edit;usage:read;branding:edit
+globex,viewer,users:read
