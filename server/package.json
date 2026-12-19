@@ -1,0 +1,25 @@
+{
+  "name": "tenantos-server",
+  "version": "0.1.0",
+  "description": "TenantOS multi-tenant backend with Express, MongoDB, and Mongoose",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "tenantos",
+    "multi-tenant",
+    "mongodb",
+    "mongoose",
+    "express"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongodb": "^7.10.1",
+    "mongoose": "^9.13.6"
+  }
+}
