@@ -26,5 +26,4 @@ permissionSchema.index(
   { unique: true, name: 'uniq_permission_key' }
 );
 
-module.exports =
-  mongoose.models.Permission || mongoose.model('Permission', permissionSchema);
+module.exports = permissionSchema;

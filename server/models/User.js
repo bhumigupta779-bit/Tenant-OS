@@ -32,7 +32,6 @@ const userSchema = new mongoose.Schema(
   {
     tenantId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'Tenant',
       required: true,
       index: true,
     },
@@ -130,4 +129,4 @@ userSchema.index(
   { unique: true, name: 'uniq_user_email_per_tenant' }
 );
 
-module.exports = mongoose.models.User || mongoose.model('User', userSchema);
+module.exports = userSchema;

@@ -4,7 +4,6 @@ const roleSchema = new mongoose.Schema(
   {
     tenantId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'Tenant',
       required: true,
       index: true,
     },
@@ -42,4 +41,4 @@ roleSchema.index(
   { unique: true, name: 'uniq_role_name_per_tenant' }
 );
 
-module.exports = mongoose.models.Role || mongoose.model('Role', roleSchema);
+module.exports = roleSchema;

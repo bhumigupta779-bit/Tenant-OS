@@ -1,5 +1,9 @@
 const mongoose = require('mongoose');
 
+/**
+ * Connect Mongoose's default connection to the master database.
+ * @returns {Promise<import('mongoose').Connection>}
+ */
 async function connectDB() {
   const { MASTER_DB_URI } = process.env;
 
